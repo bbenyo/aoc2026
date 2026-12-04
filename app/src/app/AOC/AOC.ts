@@ -1,0 +1,97 @@
+import { Component } from '@angular/core';
+import { Day1 } from '../Days/day1'
+import { Day2 } from '../Days/day2'
+import { Day3 } from '../Days/day3'
+import { Day4 } from '../Days/day4'
+import { Problem } from "../Days/problem"
+
+@Component({
+  imports: [],
+  selector: 'app-problem',
+  styleUrl: './AOC.css',
+  template: `
+    <p>
+      AOC 2026
+    </p>
+    <section>
+      <form>
+        <select id="daySelector" class="daySelector">
+          <option value="day1">Day1</option> 
+          <option value="day2">Day2</option>
+          <option value="day3">Day3</option>
+          <option value="day4" selected="true">Day4</option>
+        </select>
+        <button class="primary" type="button" (click)=partA(input.value) >Part A</button>
+        <button class="primary" type="button" (click)=partB(input.value) >Part B</button>
+        <br>
+        <div class="box">
+          <div class="interiorbox">
+            <label for="inputArea" style="display: block;">Input</label>
+            <textarea class="txtArea" id="inputArea" rows="18" cols="52" #input></textarea>
+          </div>
+          <div class="interiorbox">
+            <label for="outputArea" style="display: block;">Output</label>
+            <textarea class="txtArea" id="outputArea" rows="18" cols="52" #output></textarea>
+          </div>
+        </div>
+        <div class="box">
+          <label for="result" style="display: block;">Answer</label>
+          <textarea class="txtArea" id="result" rows="3" cols="115" #result></textarea>
+        </div>
+      </form>
+    </section>
+  `,
+})
+
+export class AOC {
+  
+  public getDay(): string {
+    const selector = document.getElementById('daySelector') as HTMLSelectElement
+    return selector.options[selector.selectedIndex].value ?? "None"
+  }
+
+  public getDayProblem(): Problem | undefined {
+    const day = this.getDay()
+    let problem: Problem | undefined = undefined
+    switch(day) {
+      case "day1": problem = new Day1(); break;
+      case "day2": problem = new Day2(); break;
+      case "day3": problem = new Day3(); break;
+      case "day4": problem = new Day4(); break;
+      default: console.log("Unknown Day: "+day); return;
+    }
+    return problem
+  }
+
+  public init(): void {
+    const logArea = document.getElementById('outputArea')
+    if (logArea != null) {
+      logArea.textContent = ""
+    }
+    const resultArea = document.getElementById('resultArea')
+    if (resultArea != null) {
+      resultArea.textContent = ""
+    }
+  }
+
+  public partA(text: string) {
+    this.init()
+    const problem: Problem | undefined = this.getDayProblem()
+    if (problem == undefined) {
+      return
+    }
+    problem.init()
+    problem.partA(text);
+  }
+  
+  public partB(text: string) {
+    const problem: Problem | undefined = this.getDayProblem()
+    if (problem == undefined) {
+      return
+    }
+    problem.init()
+    problem.partB(text);
+  }
+}
+
+

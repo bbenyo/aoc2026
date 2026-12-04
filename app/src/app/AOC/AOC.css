@@ -1,0 +1,39 @@
+:host {
+  --content-padding: 10px;
+  --margin-padding: 10px;
+}
+header {
+  display: block;
+  height: 30px;
+  padding: var(--content-padding);
+  box-shadow: 0px 5px 25px var(--shadow-color);
+}
+.content {
+  padding: var(--content-padding);
+}
+.primary {
+    clear:left;
+    padding: var(--content-padding);
+    margin: var(--margin-padding);
+    width: 75px;
+}
+.daySelector {
+    clear:both;
+    width: 100px;
+}
+.txtArea {
+    clear:both;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: large;
+    margin: var(--margin-padding);
+}
+.box {
+  box-sizing: border-box;
+}
+.interiorbox {
+  box-sizing: content-box;
+  margin-right: 50px;
+  padding-right: 20px;
+  border: 4px solid rgb(29, 10, 243);
+  display: inline-block;
+}
