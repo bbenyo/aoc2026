@@ -2,7 +2,7 @@ export abstract class Problem {
 
   logArea = document.getElementById('outputArea')
   logLines = 0
-  MAX_LOG = 1000
+  MAX_LOG = 10000
 
   public setResult(text: string) {
     const ResultArea = document.getElementById('result');
