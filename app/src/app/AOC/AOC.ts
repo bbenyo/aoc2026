@@ -5,6 +5,8 @@ import { Day3 } from '../Days/day3'
 import { Day4 } from '../Days/day4'
 import { Day5 } from '../Days/day5'
 import { Day6 } from '../Days/day6'
+import { Day7 } from '../Days/day7'
+import { Day8 } from '../Days/day8'
 import { Problem } from "../Days/problem"
 
 @Component({
@@ -23,7 +25,9 @@ import { Problem } from "../Days/problem"
           <option value="day3">Day3</option>
           <option value="day4">Day4</option>
           <option value="day5">Day5</option>
-          <option value="day6" selected="true">Day6</option>
+          <option value="day6">Day6</option>
+          <option value="day7">Day6</option>
+          <option value="day8" selected="true">Day8</option>
         </select>
         <button class="primary" type="button" (click)=partA(input.value) >Part A</button>
         <button class="primary" type="button" (click)=partB(input.value) >Part B</button>
@@ -64,6 +68,8 @@ export class AOC {
       case "day4": problem = new Day4(); break;
       case "day5": problem = new Day5(); break;
       case "day6": problem = new Day6(); break;
+      case "day7": problem = new Day7(); break;
+      case "day8": problem = new Day8(); break;
       default: console.log("Unknown Day: "+day); return;
     }
     return problem

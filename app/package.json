@@ -17,13 +17,14 @@
     "@angular/router": "^22.2.0-next",
     "rxjs": "~7.8.0",
     "tslib": "^2.3.0",
+    "z3-solver": "^5.5.0",
     "zone.js": "~0.16.0"
   },
   "devDependencies": {
     "@angular/build": "^22.2.0-next",
     "@angular/cli": "^22.2.0-next",
     "@angular/compiler-cli": "^22.2.0-next",
-    "@types/node": "^16.11.35",
+    "@types/node": "^16.18.126",
     "typescript": "~6.0.3"
   }
 }
