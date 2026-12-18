@@ -17,13 +17,22 @@ header {
     margin: var(--margin-padding);
     width: 75px;
 }
+.primary200 {
+    width: 200px;
+}
+.primary100 {
+    clear:left;
+    padding: var(--content-padding);
+    margin: var(--margin-padding);
+    width: 100px;
+}
 .daySelector {
     clear:both;
     width: 100px;
 }
 .txtArea {
     clear:both;
-    font-family: Arial, Helvetica, sans-serif;
+    font-family: 'Courier New', Courier, monospace;
     font-size: large;
     margin: var(--margin-padding);
 }

@@ -7,6 +7,7 @@ import { Day5 } from '../Days/day5'
 import { Day6 } from '../Days/day6'
 import { Day7 } from '../Days/day7'
 import { Day8 } from '../Days/day8'
+import { Day9 } from '../Days/day9'
 import { Problem } from "../Days/problem"
 
 @Component({
@@ -26,20 +27,30 @@ import { Problem } from "../Days/problem"
           <option value="day4">Day4</option>
           <option value="day5">Day5</option>
           <option value="day6">Day6</option>
-          <option value="day7">Day6</option>
-          <option value="day8" selected="true">Day8</option>
+          <option value="day7">Day7</option>
+          <option value="day8">Day8</option>
+          <option value="day9" selected="true">Day9</option>
         </select>
         <button class="primary" type="button" (click)=partA(input.value) >Part A</button>
         <button class="primary" type="button" (click)=partB(input.value) >Part B</button>
+        <button class="primary" type="button" (click)=setStop() >STOP</button>
         <br>
         <div class="box">
           <div class="interiorbox">
             <label for="inputArea" style="display: block;">Input</label>
-            <textarea class="txtArea" id="inputArea" rows="18" cols="52" #input></textarea>
+            <textarea class="txtArea" id="inputArea" rows="18" cols="50" #input></textarea>
           </div>
           <div class="interiorbox">
             <label for="outputArea" style="display: block;">Output</label>
-            <textarea class="txtArea" id="outputArea" rows="18" cols="52" #output></textarea>
+            <div>
+              <label for="worklist">Worklist</label>
+              <label type="text" class="primary100" id="worklist">0</label>
+              <label for="stopcond" style="display; block;">Stop At</label>
+              <label type="text" class="primary100" id="stopcond">0</label>
+              <label for="current" style="display; block;">Current</label>
+              <label type="text" class="primary100" id="current">0</label>
+            </div>
+            <textarea class="txtArea" id="outputArea" rows="18" cols="50" #output></textarea>
           </div>
         </div>
         <div class="box">
@@ -53,6 +64,8 @@ import { Problem } from "../Days/problem"
 
 export class AOC {
   
+  problem: Problem | undefined
+
   public getDay(): string {
     const selector = document.getElementById('daySelector') as HTMLSelectElement
     return selector.options[selector.selectedIndex].value ?? "None"
@@ -70,6 +83,7 @@ export class AOC {
       case "day6": problem = new Day6(); break;
       case "day7": problem = new Day7(); break;
       case "day8": problem = new Day8(); break;
+      case "day9": problem = new Day9(); break;
       default: console.log("Unknown Day: "+day); return;
     }
     return problem
@@ -88,21 +102,31 @@ export class AOC {
 
   public partA(text: string) {
     this.init()
-    const problem: Problem | undefined = this.getDayProblem()
-    if (problem == undefined) {
+    this.problem = this.getDayProblem()
+    if (this.problem == undefined) {
       return
     }
-    problem.init()
-    problem.partA(text);
+    this.problem.init()
+    this.problem.stop = false
+    this.problem.partA(text);
   }
-  
-  public partB(text: string) {
-    const problem: Problem | undefined = this.getDayProblem()
-    if (problem == undefined) {
+
+  public async partB(text: string) {
+    this.problem = this.getDayProblem()
+    if (this.problem == undefined) {
       return
     }
-    problem.init()
-    problem.partB(text);
+    this.problem.init()
+    this.problem.stop = false
+    setTimeout(() => {
+      this.problem?.partB(text);
+    }, 0);
+  }
+
+  public setStop() {
+    if (this.problem != undefined) {
+      this.problem.stop = true
+    }
   }
 }
 
