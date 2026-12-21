@@ -82,3 +82,26 @@ export abstract class Problem {
   public abstract partB(text: string): any
 
 }
+
+export class Location {
+    i: number
+    j: number
+
+    constructor(i: number, j: number) {
+        this.i = i
+        this.j = j
+    }
+
+    public toString(): string {
+        return "("+this.i+","+this.j+")"
+    }
+
+    public move(dir: string) {
+      switch(dir) {
+        case "u": this.i = this.i - 1; break
+        case "d": this.i = this.i + 1; break
+        case "l": this.j = this.j - 1; break
+        case "r": this.j = this.j + 1; break
+      }
+    }
+}
